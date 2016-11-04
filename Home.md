@@ -25,6 +25,7 @@
     * [Embedding external services](https://github.com/oaeproject/Hilary/wiki/Embedding-External-Services)
     * [REST API Documentation](https://github.com/oaeproject/Hilary/wiki/REST-API-Documentation)
     * [Supported etherpad plugins](https://github.com/oaeproject/Hilary/wiki/Etherpad-documentation)
+    * [etherpad sharding](https://github.com/oaeproject/Hilary/wiki/Etherpad-sharding)
     * Development
         * [Deleting all your data](https://github.com/oaeproject/Hilary/wiki/Deleting-all-your-data-(DEV-TESTING-ONLY!))
 * Proposals

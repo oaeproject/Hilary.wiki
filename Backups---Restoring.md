@@ -95,3 +95,20 @@ On each Cassandra node;
   # duplicity --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://oae-cassandra-backup/db0/cassandra /data/cassandra/data
   ```
 Note: To interact with the restored staging with a browser you'll likely need to adjust nginx's config.
+
+#### Quick list of all these commands;
+   ```
+apt-get install python-pip duplicity
+pip install boto
+gpg --import backup_secret_key
+export AWS_ACCESS_KEY_ID=
+export AWS_SECRET_ACCESS_KEY=
+export AWS_DEFAULT_REGION=
+export encryptkey=
+export dbhn=$(hostname)
+duplicity --s3-use-new-style --encrypt-key=${encryptkey} list-current-files s3+http://oae-cassandra-backup/${dbhn}/cassandra
+service puppet stop
+service dse stop
+rm -rf /data/cassandra/data/* /var/lib/cassandra/*
+duplicity --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://oae-cassandra-backup/${dbhn}/cassandra /data/cassandra/data
+   ```

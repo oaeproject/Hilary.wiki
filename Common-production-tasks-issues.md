@@ -14,3 +14,17 @@ delete from "LibraryIndex" where "bucketKey" = 'principals:memberships#u:OAE:foo
 delete from "LibraryIndex" where "bucketKey" = 'principals:memberships#u:OAE:foobar#loggedin';
 delete from "LibraryIndex" where "bucketKey" = 'principals:memberships#u:OAE:foobar#private';
 ```
+
+## Change a tenancy to use a custom hostname
+
+For example University of Fun has hostname uof.unity.ac but want to use unity.uof.ac.
+
+First generate an SSL key and CSR.
+
+Send the CSR to the client, which they can use to buy an SSL certificate, which the client then sends to us.
+
+The client also needs to update DNS for their new hostname like so;
+```
+  unity.uof.ac CNAME b3f35dd8ae0a0414116b0f178b09cf9a.unity.ac
+```
+more details to come shortly...

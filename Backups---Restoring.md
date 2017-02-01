@@ -150,12 +150,12 @@ What you will need:
   # rm -r /shared/{files,assets}
   ```
 
-6. Restore the files. The *Unity instance has /shared as a mount point and duplicity will refuse to restore to that folder direct. These instructions mv the data to the correct location afterwards, however a few symlinks would also work fine if you want data available while the restore runs.
+6. Restore the files. The *Unity instance has /shared as a mount point and duplicity will refuse to restore to that folder direct. These instructions mv the data to the correct location afterwards, however a few symlinks would also work fine if you want data available while the restore runs. Note that --tempdir needs to be used unless you have a rather large /tmp.
   ```
   # export AWS_ACCESS_KEY_ID=<aws key id>
   # export AWS_SECRET_ACCESS_KEY=<aws secret access key>
   # export encryptkey=<backup private key>
-  # duplicity --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://userfiles-backup/userfiles /shared/restore
+  # duplicity --tempdir /data --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://userfiles-backup/userfiles /shared/restore
   # mv /shared/restore/{assets,files} /shared/
   ```
 
@@ -168,8 +168,8 @@ export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export AWS_DEFAULT_REGION=
 export encryptkey=
-duplicity --s3-use-new-style --encrypt-key=${encryptkey} list-current-files s3+http://userfiles-backup/userfiles
+duplicity --tempdir /data --s3-use-new-style --encrypt-key=${encryptkey} list-current-files s3+http://userfiles-backup/userfiles
 rm -r /shared/{files,assets}
-duplicity --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://userfiles-backup/userfiles /shared/restore
+duplicity --tempdir /data --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://userfiles-backup/userfiles /shared/restore
 mv /shared/restore/{files,assets} /shared/
    ```

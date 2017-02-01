@@ -168,7 +168,6 @@ export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export AWS_DEFAULT_REGION=
 export encryptkey=
-duplicity --tempdir /data --s3-use-new-style --encrypt-key=${encryptkey} list-current-files s3+http://userfiles-backup/userfiles
 rm -r /shared/{files,assets}
 duplicity --tempdir /data --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://userfiles-backup/userfiles /shared/restore
 mv /shared/restore/{files,assets} /shared/

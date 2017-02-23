@@ -81,10 +81,13 @@ Test. Now test it again.
 
 # Rolling releases out on production
 
+### 1. Upgrade Guide notes.
 Read the [Upgrade Guide notes](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#next-release) for the new release and make sure you know if there's anything that needs to happen *before or after* you roll out the release. If there are no notes, it might be worth pinging the development team whether they've forgotten to put them in the wiki.
 
+### 2. Update puppet-hilary
 Update the version numbers in puppet-hilary's production environment. Push your changes to the oaeproject GitHub repository. Do NOT pull it on the production puppet master node. The deploy script will do this for you.
 
+### 3. Perform roll-out
 Performing the actual roll-out can be done by:
  * ssh-ing into the `bastion` node
  * cd'ing into the `oae-fabric` folder
@@ -100,10 +103,9 @@ This will:
  * If all goes well it will:
    - Upgrade the remaining REST serving nodes (`app2`, `app3`)
 
-
+### Other thoughts
 It's usually a good idea to tail the logs on the `syslog` node (in another terminal) and tail the logs to see what is going on
-cd /var/log/rsyslog
-tail -f app0-....local0.log | ./filter-bunyan
+tail-hilary -f | filter-bunyan
 
 In case something goes wrong and you can't see an immediate fix for it, try and revert to the previous release. This can be done by restoring the previous version numbers in puppet-hilary and repeating the release procedure.
 

@@ -106,6 +106,7 @@ duplicity --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://oae-c
 ## Restoring userfiles backups
 
 The following outlines how production user files backups can be restored on the staging nodes.
+This is a time consuming process so I suggest running the process in a screen session with a large scrollback buffer.
 
 What you will need:
  * The encryption key that was used to encrypt the backups. All key IDs in this doc are examples.
@@ -161,6 +162,7 @@ What you will need:
 
 #### Quick list of commands to restore user files;
    ```
+# Note you likely should run this in a screen session with a large scrollback buffer.
 apt-get install python-pip duplicity
 pip install boto
 gpg --import backup_secret_key

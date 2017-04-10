@@ -1,5 +1,5 @@
 # Table of Contents
-
+1. [Upgrading from OAE 12.5 to OAE 12.6](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-125-to-oae-126)
 1. [Upgrading from OAE 12.1 to 12.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-121-to-oae-122)
 1. [Upgrading from OAE 11.3 to 12.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-113-to-oae-120)
 1. [Upgrading from OAE 11.2 to 11.3](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-112-to-oae-113)
@@ -19,6 +19,19 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 12.5 to OAE 12.6
+
+OAE 12.6 changes the order in which we request Shibboleth attributes to default to less intrusive attributes first, and removes an unused `allAttributes` field from the database. This requires the following migration steps:
+
+1. Create explicit Shibboleth configuration for existing tenancies by running:
+
+    `node etc/migration/12.5-to-12.6/createExplicitShibConfig.js`
+
+2. Upgrade to 12.2
+
+3. Use cqlsh to remove the `allAttributes` by running:
+    `cqlsh -3 -k oae -f etc/migration/12.5-to-12.6/allAttributes.cql3`
 
 # Upgrading from OAE 12.1 to OAE 12.2
 

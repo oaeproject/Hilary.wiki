@@ -99,9 +99,9 @@ Update the version numbers in puppet-hilary's production environment. Push your 
 
 ### 3. Perform roll-out
 Performing the actual roll-out can be done by:
- * ssh-ing into the `bastion` node
- * cd'ing into the `oae-fabric` folder
- * running `fab cluster.oae.upgrade`
+ * ssh to `bastion` node as root.
+ * `cd oae-fabric`
+ * `fab cluster.oae.upgrade`
 
 This will:
  * Try upgrading a single node that isn't user-facing (`pp0`)

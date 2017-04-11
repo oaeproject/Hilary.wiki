@@ -6,7 +6,7 @@ This document attempts to outline the steps that are needed to cut a release and
 
 On release0 do:
  * `cd /opt`
- * `rm -rf oae`
+ * `rm -r oae`
  * `puppet agent --no-daemonize --onetime --verbose`
     * Which will install the master branch of Hilary.
  * `service hilary stop`
@@ -25,22 +25,26 @@ On release0 do:
     * It will add a commit that takes the shrinkwrap file back out so the latest dependencies can be pulled in during development.
     * It will push the commits and tag to GitHub.
 
-Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on Hilary
+Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on Hilary.
 
 ## 3akai-ux
 The release process for 3akai-ux is very similar, on release0:
- * cd /opt
- * rm -rf 3akai-ux
- * puppet agent -t
- * stop the hilary service: `service hilary stop`
- * cd /opt/3akai-ux
- * run npm install
- * run bin/release -s -r origin -v 10.1.1
+ * `cd /opt`
+ * `rm -r 3akai-ux`
+ * `puppet agent --no-daemonize --onetime --verbose`
+    * Which will install the master branch of 3akai-ux.
+ * `service hilary stop`
+    * Hilary must not be running through the rest of this process.
+ * `cd /opt/3akai-ux`
+ * `npm install`
+ * `bin/release -s -r origin -v 10.1.1`
     * It will add a commit that:
        - bumps the version in package.json
-    * It will create a tag that points to the new commit
-    * It will push the commit and tag to GitHub. At this point you will have to provide your GitHub username and password
- * Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on 3akai-ux
+    * At this point you will have to provide your GitHub username and password, twice.
+    * It will create a tag that points to the new commit.
+    * It will push the commit and tag to GitHub.
+
+Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on 3akai-ux.
 
 ## Travis CI
 
@@ -73,14 +77,14 @@ On QA's puppet master node we configure a single QA machine (say qa0) to test ru
 }
 ```
 
-Go to QA0 and run the nightly (`/opt/scripts/nightly.sh`) or do the following:
+Then on the qa server run redeploy.sh (`/opt/scripts/redeploy.sh`) or do the following:
 ```
 service hilary stop
 service nginx stop
 cd /opt
 rm -rf 3akai-ux
 rm -rf oae
-puppet agent -t
+puppet agent --no-daemonize --onetime --verbose
 ```
 
 Test. Now test it again.

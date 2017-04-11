@@ -1,25 +1,31 @@
-This document attempts to outline the steps that are needed to cut a release and then get it deployed on the production environment. It is accurate as of the 13th of March 2015
+This document attempts to outline the steps that are needed to cut a release and then get it deployed on the production environment. It is accurate as of the 11th of April 2017.
 
 # Cutting the tag
 
 ## Hilary
 
 On release0 do:
- * cd /opt
- * rm -rf oae
- * puppet agent -t
- * stop the hilary service: `service hilary stop`
- * run the tests in `/opt/oae` with `grunt test` (ensure that there are no failures. If they are you should be able to explain thoroughly why that is the case)
- * clear out the `/opt/oae` directory (things like log files, target, previous releases, ..): `git reset --hard HEAD`
- * run the release script (`bin/release -s -r origin -v 10.1.1`)
-    * It will add a commit that:
-       - bumps the version in `package.json`
-       - run `npm shrinkwrap`
-    * It will create a tag that points to the new commit
-    * It will add a commit that takes the shrinkwrap file back out so the latest dependencies can be pulled in during development
-    * It will push the commits and tag to GitHub
-      At this point you will have to provide your GitHub username and password
- * Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on Hilary
+ * `cd /opt`
+ * `rm -rf oae`
+ * `puppet agent --no-daemonize --onetime --verbose`
+    * Which will install the master branch of Hilary.
+ * `service hilary stop`
+    * Hilary must not be running through the rest of this process.
+ * `cd /opt/oae`
+ * `grunt test`
+    * Ensure that there are no failures. If they are you should be able to explain thoroughly why that is the case.
+ * `git reset --hard HEAD`
+    * Which will clear out items like log files, target, previous releases, ..
+ * `bin/release -s -r origin -v 10.1.1`
+    * This creates the release and it will add a commit that:
+       - bumps the version in package.json
+       - runs npm shrinkwrap
+    * At this point you will have to provide your GitHub username and password, twice.
+    * It will create a tag that points to the new commit.
+    * It will add a commit that takes the shrinkwrap file back out so the latest dependencies can be pulled in during development.
+    * It will push the commits and tag to GitHub.
+
+Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on Hilary
 
 ## 3akai-ux
 The release process for 3akai-ux is very similar, on release0:

@@ -24,11 +24,11 @@
 
 OAE 12.6 changes the order in which we request Shibboleth attributes to default to less intrusive attributes first, and removes an unused `allAttributes` field from the database. This requires the following migration steps:
 
-1. Create explicit Shibboleth configuration for existing tenancies by running:
+1. Upgrade to 12.6
+
+2. Create explicit Shibboleth configuration for existing tenancies by running:
 
     `node etc/migration/12.5-to-12.6/createExplicitShibConfig.js`
-
-2. Upgrade to 12.6
 
 3. Use cqlsh to remove the `allAttributes` by running:
     `cqlsh -3 -k oae -f etc/migration/12.5-to-12.6/allAttributes.cql3`

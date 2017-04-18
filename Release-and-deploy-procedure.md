@@ -94,6 +94,8 @@ Test. Now test it again.
 ### 1. Upgrade Guide notes.
 Read the [Upgrade Guide notes](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide) for the new release and make sure you know if there's anything that needs to happen *before or after* you roll out the release. If there are no notes, it might be worth pinging the development team whether they've forgotten to put them in the wiki.
 
+If the release procedure requires a script running on a Hilary instance that must not be running at the time, then not only will you need to stop Hilary ```service hilary stop``` but you should also stop the puppet agent ```service puppet stop``` otherwise it may start Hilary up again.
+
 ### 2. Update puppet-hilary
 Update the version numbers in puppet-hilary's production environment. Push your changes to the oaeproject GitHub repository. Do NOT pull it on the production puppet master node. The deploy script will do this for you.
 

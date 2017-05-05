@@ -2,7 +2,7 @@
 
 ## Linux
 
-Follow the instructions on https://github.com/brecke/Hilary/tree/issue-1341 with a single caveat: instead of running
+Follow the instructions on [this README file](https://github.com/brecke/Hilary/tree/issue-1341) with a caveat: instead of running
 
 ```
 git clone https://github.com/oaeproject/Hilary.git && cd Hilary

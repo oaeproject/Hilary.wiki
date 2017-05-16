@@ -5,7 +5,7 @@
 Follow the instructions on [this README file](https://github.com/brecke/Hilary/tree/issue-1341) with a caveat: instead of running
 
 ```
-git clone https://github.com/oaeproject/Hilary.git && cd Hilary
+git clone https://github.com/brecke/Hilary.git && cd Hilary
 git submodule init
 git submodule update
 ```

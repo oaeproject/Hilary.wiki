@@ -14,7 +14,6 @@ Please do the following (just the first two commands):
 
 ```
 git clone https://github.com/brecke/Hilary.git && cd Hilary && git checkout issue-1341
-git submodule init
 ```
 
 Then edit the `.gitmodules` file, so that we make sure the `3akai-ux` module is pointing towards the fork. Make it look like this:
@@ -28,6 +27,7 @@ Then edit the `.gitmodules` file, so that we make sure the `3akai-ux` module is 
 And only then run
 
 ```
+git submodule init
 git submodule update
 ```
 

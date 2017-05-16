@@ -13,7 +13,7 @@ git submodule update
 Please do the following (just the first two commands):
 
 ```
-git clone https://github.com/oaeproject/Hilary.git && cd Hilary
+git clone https://github.com/brecke/Hilary.git && cd Hilary && git checkout issue-1341
 git submodule init
 ```
 

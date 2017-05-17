@@ -10,7 +10,7 @@ git submodule init
 git submodule update
 ```
 
-Please do the following (just the first two commands):
+Please do the following (just the first command):
 
 ```
 git clone https://github.com/brecke/Hilary.git && cd Hilary && git checkout issue-1341

@@ -29,6 +29,8 @@ And only then run
 ```
 git submodule init
 git submodule update
+cd 3akai-ux
+git checkout issue-1341
 ```
 
 At this stage you may continue following the instructions on [the README file](https://github.com/brecke/Hilary/tree/issue-1341#customize-the-folder-paths)

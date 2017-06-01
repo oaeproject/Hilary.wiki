@@ -1,4 +1,5 @@
 # Table of Contents
+1. [Upgrading from OAE 12.6 to OAE 13.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-126-to-oae-130)
 1. [Upgrading from OAE 12.5 to OAE 12.6](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-125-to-oae-126)
 1. [Upgrading from OAE 12.1 to 12.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-121-to-oae-122)
 1. [Upgrading from OAE 11.3 to 12.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-113-to-oae-120)
@@ -19,6 +20,15 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 12.6 to OAE 13.0
+
+OAE 13.0 adds a column `secret` into the `AuthenticationLoginId` keyspace for password recovery. This requires the following migration steps:
+
+1. Upgrade to 13.0
+
+3. Use cqlsh to add the `secret` column by running:
+    `cqlsh -3 -k oae -f etc/migration/12.6.0-13.0.0/addSecretColumnToAuthenticationLoginId.cql`
 
 # Upgrading from OAE 12.5 to OAE 12.6
 

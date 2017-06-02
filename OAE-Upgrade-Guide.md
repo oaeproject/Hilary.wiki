@@ -28,7 +28,7 @@ OAE 13.0 adds a column `secret` into the `AuthenticationLoginId` keyspace for pa
 1. Upgrade to 13.0
 
 3. Use cqlsh to add the `secret` column by running:
-    `cqlsh -3 -k oae -f etc/migration/12.6.0-13.0.0/addSecretColumnToAuthenticationLoginId.cql`
+    `cqlsh -k oae -f etc/migration/12.6.0-13.0.0/addSecretColumnToAuthenticationLoginId.cql`
 
 # Upgrading from OAE 12.5 to OAE 12.6
 
@@ -41,7 +41,7 @@ OAE 12.6 changes the order in which we request Shibboleth attributes to default 
     `node etc/migration/12.5-to-12.6/createExplicitShibConfig.js`
 
 3. Use cqlsh to remove the `allAttributes` by running:
-    `cqlsh -3 -k oae -f etc/migration/12.5-to-12.6/allAttributes.cql3`
+    `cqlsh -k oae -f etc/migration/12.5-to-12.6/allAttributes.cql3`
 
 # Upgrading from OAE 12.1 to OAE 12.2
 

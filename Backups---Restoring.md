@@ -148,7 +148,7 @@ What you will need:
 
 5. Blow away any old data:
   ```
-  # rm -r /shared/{files,assets}
+  # rm -r /shared/{files,assets,restore}
   ```
 
 6. Restore the files. The *Unity instance has /shared as a mount point and duplicity will refuse to restore to that folder direct. These instructions mv the data to the correct location afterwards, however a few symlinks would also work fine if you want data available while the restore runs. Note that --tempdir needs to be used unless you have a rather large /tmp.
@@ -170,7 +170,7 @@ export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export AWS_DEFAULT_REGION=
 export encryptkey=
-rm -r /shared/{files,assets}
+rm -r /shared/{files,assets,restore}
 duplicity --tempdir /data --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://userfiles-backup/userfiles /shared/restore
 mv /shared/restore/{files,assets} /shared/
    ```

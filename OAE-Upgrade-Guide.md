@@ -30,6 +30,8 @@ OAE 13.0 adds a column `secret` into the `AuthenticationLoginId` keyspace for pa
 3. Use cqlsh to add the `secret` column by running:
     `cqlsh -k oae -f etc/migration/12.6.0-13.0.0/addSecretColumnToAuthenticationLoginId.cql`
 
+**NOTE: If you are planning on using Jitsi, please update your Nginx config to the latest version in puppet-hilary or, if you are doing the configuration manually, make sure you change the line `rewrite ^/me(.*) / permanent;` to `rewrite ^/me/(.*) / permanent;`**
+
 # Upgrading from OAE 12.5 to OAE 12.6
 
 OAE 12.6 changes the order in which we request Shibboleth attributes to default to less intrusive attributes first, and removes an unused `allAttributes` field from the database. This requires the following migration steps:

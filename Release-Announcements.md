@@ -1,3 +1,5 @@
+## For the latest release notes, please see the [Hilary releases page](https://github.com/oaeproject/Hilary/releases)
+
 ### OAE Kingfisher (Version 12 - 28 September 2015)
 
 The Apereo Open Academic Environment (OAE) project is proud to announce a milestone release of the Apereo Open Academic Environment; OAE Kingfisher or OAE 12.

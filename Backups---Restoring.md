@@ -1,6 +1,12 @@
+[note about pip](https://github.com/oaeproject/Hilary/wiki/Backups---Restoring#note-about-pip)
+
 [Restore Cassandra backups](https://github.com/oaeproject/Hilary/wiki/Backups---Restoring#restoring-cassandra-backups)
 
 [Restore user files backups](https://github.com/oaeproject/Hilary/wiki/Backups---Restoring#restoring-userfiles-backups)
+
+## Note about pip
+If you have issues with pip not using ssl one can edit /usr/lib/python2.7/dist-packages/pip/commands/install.py and update this line to use https rather than just http;
+``` default='http://pypi.python.org/simple/', ```
 
 ## Creating backups
 

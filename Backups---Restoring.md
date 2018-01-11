@@ -8,6 +8,9 @@
 If you have issues with pip not using ssl one can edit /usr/lib/python2.7/dist-packages/pip/commands/install.py and update this line to use https rather than just http;
 ``` default='http://pypi.python.org/simple/', ```
 
+Or in 1 command...
+``` sed -i 's/http/https/g' /usr/lib/python2.7/dist-packages/pip/commands/install.py ```
+
 ## Creating backups
 
 Mostly automatic through puppet and the duplicity module

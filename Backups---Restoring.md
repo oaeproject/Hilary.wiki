@@ -9,6 +9,7 @@ If you have issues with pip not using ssl one can edit /usr/lib/python2.7/dist-p
 ``` default='http://pypi.python.org/simple/', ```
 
 Or in 1 command...
+
 ``` sed -i 's/http/https/g' /usr/lib/python2.7/dist-packages/pip/commands/install.py ```
 
 ## Creating backups

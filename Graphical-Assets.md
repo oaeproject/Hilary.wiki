@@ -5,7 +5,7 @@ The OAE graphical assets available on Github are not allowed for commercial use 
 * Other downloadable assets created for the OAE
 
 
-(*) _If the logo is intended to be used in commerce, the prospective user should contact the project._
+(*) _If the logo is intended to be used in commerce, the prospective user should contact the project managers.
 
 
 ***

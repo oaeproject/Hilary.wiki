@@ -1,4 +1,4 @@
-The OAE graphical assets available on Github are not allowed for commercial use unless the user is an Apereo Commercial Affiliate. This includes:
+The OAE graphical assets available on Github are not allowed for commercial use unless the user is an Apereo Commercial Affiliate. These include:
 
 * Logos (*)
 * Illustrations

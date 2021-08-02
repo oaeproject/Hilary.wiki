@@ -1,3 +1,21 @@
+  - [Install](#install)
+    - [Docker Quickstart Guide](#docker-quickstart-guide)
+    - [Clone the repos](#clone-the-repos)
+    - [Customize the folder paths (optional)](#customize-the-folder-paths-optional)
+    - [Build the docker image locally](#build-the-docker-image-locally)
+    - [Install dependencies](#install-dependencies)
+    - [Create the SSL Certificate](#create-the-ssl-certificate)
+    - [Setup nginx](#setup-nginx)
+    - [Run migrations](#run-migrations)
+    - [Run the server and the containers](#run-the-server-and-the-containers)
+  - [Setup](#setup)
+    - [Set up external authentication strategies (optional)](#set-up-external-authentication-strategies-optional)
+    - [Change the /etc/hosts file](#change-the-etchosts-file)
+    - [Change the docker-compose DNS entries](#change-the-docker-compose-dns-entries)
+    - [Creating your first user tenant](#creating-your-first-user-tenant)
+    - [Creating your first user](#creating-your-first-user)
+    - [Running tests](#running-tests)
+
 ## Install
 
 This guide will install OAE locally for a development setup. Node is required on the host machine whereas the remaining servers will run as docker containers.
@@ -215,3 +233,7 @@ To create a new user, use either the Sign Up link at the top left, or the Sign I
 **Tip:** OAE requires that users have an email address that is verified VIA an email that is sent to the user. To avoid the requirement of having a valid email server configuration, you can instead watch the app server logs when a user is created or their email address is updated. When `config.email.debug` is set to `true` in `config.js`, the content of the verification email can be seen in the logs, and you can copy/paste the email verification link from the log to your browser to verify your email. The URL will look similar to: `http://tenant1.oae.com/?verifyEmail=abc123`
 
 We're looking forward to seeing your contributions to the OAE project!
+
+## Running tests
+
+To run tests just make sure you have installed all dependencies (`npm install`) and run `npm run test`. To run tests on a specific module, just append its path as follows: `npm run test-modules packages/oae-principals/tests`.
